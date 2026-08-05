@@ -1,0 +1,73 @@
+{
+  "watch_root": "C:/Users/TU_USUARIO/OneDrive - TU_EMPRESA/RevitExport",
+  "poll_seconds": 20,
+  "stable_checks": 2,
+  "heartbeat_seconds": 60,
+  "keep_done_days": 30,
+  "min_free_disk_mb": 4096,
+
+  "revit": {
+    "version": "2022",
+    "runner": "pyrevit",
+    "pyrevit_cli": "pyrevit",
+    "abort_if_revit_running": true,
+    "timeout_seconds": 5400,
+    "attempts": 2,
+    "retry_backoff_seconds": 120,
+    "background_open": false
+  },
+
+  "notify": {
+    "webhook_url": null,
+    "on_start": false,
+    "on_success": true,
+    "on_failure": true,
+    "timeout_seconds": 20
+  },
+
+  "presets": {
+    "entrega": {
+      "model": "C:/Proyectos/PRY-2026-014/PRY-2026-014_ARQ.rvt",
+      "detach": true,
+      "audit": false,
+      "sheet_selection": {
+        "mode": "parameter",
+        "parameter": "Estado_Emision",
+        "value": "Para entrega"
+      },
+      "naming_template": "{Project Number}-{Sheet Number}-{Sheet Name}-Rev{Current Revision}",
+      "export": {
+        "quality": "DPI600",
+        "color": "Color",
+        "raster_quality": "High",
+        "hide_crop_boundaries": true,
+        "hide_scope_boxes": true,
+        "hide_reference_planes": true,
+        "hide_unreferenced_view_tags": true,
+        "mask_coincident_lines": true,
+        "stop_on_error": false
+      },
+      "combine_pdf": true,
+      "combined_name": "{preset}_{date}_ENTREGA.pdf",
+      "min_expected_sheets": 1
+    },
+
+    "revision-rapida": {
+      "model": "C:/Proyectos/PRY-2026-014/PRY-2026-014_ARQ.rvt",
+      "detach": true,
+      "sheet_selection": {
+        "mode": "sheet_set",
+        "name": "REVISION INTERNA"
+      },
+      "naming_template": "{Sheet Number} - {Sheet Name}",
+      "export": {
+        "quality": "DPI150",
+        "color": "GrayScale",
+        "raster_quality": "Medium"
+      },
+      "combine_pdf": true,
+      "combined_name": "revision_{date}.pdf",
+      "min_expected_sheets": 1
+    }
+  }
+}
